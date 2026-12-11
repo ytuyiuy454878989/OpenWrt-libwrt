@@ -1,7 +1,8 @@
 name: Build WRT
 run-name: Build - ${{ inputs.model }}
-
 on:
+  schedule:
+    - cron: '0 20 */20 * *'    # 每 20 天编译一次（UTC 时间，北京时间 = UTC+8）
   workflow_dispatch:
     inputs:
       model:
