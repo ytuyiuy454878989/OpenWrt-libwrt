@@ -88,7 +88,7 @@ install_custom_feed() {
         lucky luci-app-lucky luci-app-amlogic \
         easytier luci-app-easytier \
         msd_lite luci-app-msd_lite cups luci-app-cupsd  openlist2 luci-app-openlist2 luci-app-xunlei luci-app-harbor-file luci-app-adguardhome-lite luci-app-linkease       
-        luci-app-route-tool luci-app-store  ghboost luci-app-ghboost luci-app-store
+        luci-app-route-tool ghboost luci-app-ghboost 
 
     )
     local required_feed_dirs=(
@@ -98,7 +98,7 @@ install_custom_feed() {
         oaf open-app-filter luci-app-oaf lucky luci-app-lucky luci-app-easytier
         luci-app-emmc-health luci-app-airoha-npu luci-app-usteer-plus  openlist2 luci-app-openlist2 luci-app-xunlei
         luci-app-harbor-file luci-app-adguardhome-lite luci-app-linkease
-        luci-app-route-tool luci-app-store  ghboost luci-app-ghboost luci-app-store
+        luci-app-route-tool ghboost luci-app-ghboost 
 
 
     )
