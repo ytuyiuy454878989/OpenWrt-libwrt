@@ -87,14 +87,14 @@ install_custom_feed() {
         taskd luci-lib-xterm luci-lib-taskd \
         lucky luci-app-lucky luci-app-amlogic \
         easytier luci-app-easytier \
-        cups luci-app-cupsd
+        cups luci-app-cupsd  openlist2 luci-app-openlist2 luci-app-xunlei
     )
     local required_feed_dirs=(
         cups tcping v2ray-geodata luci-lib-taskd
         luci-app-netwiz luci-app-adguardhome luci-app-mosdns geo2txt
         luci-app-passwall
         oaf open-app-filter luci-app-oaf lucky luci-app-lucky luci-app-easytier
-        luci-app-emmc-health luci-app-airoha-npu luci-app-usteer-plus
+        luci-app-emmc-health luci-app-airoha-npu luci-app-usteer-plus  openlist2 luci-app-openlist2 luci-app-xunlei
     )
     local custom_feed_sources=()
     local missing_feed_dirs=()
