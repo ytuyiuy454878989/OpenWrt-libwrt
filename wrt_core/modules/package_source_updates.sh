@@ -213,6 +213,30 @@ update_dockerman() {
     fi
 }
 
+ensure_rust_feed() {
+    local rust_dir="$BUILD_DIR/feeds/packages/lang/rust"
+    if [ -f "$rust_dir/rust-package.mk" ]; then
+        return 0
+    fi
+    echo "feeds/packages/lang/rust 缺失，正在从 immortalwrt/packages 补齐..."
+    local tmp_dir
+    tmp_dir=$(mktemp -d)
+    if ! git_retry clone --depth 1 --filter=blob:none --no-checkout \
+        -b openwrt-25.12 https://github.com/immortalwrt/packages.git "$tmp_dir"; then
+        echo "错误：克隆 immortalwrt/packages 失败" >&2
+        rm -rf "$tmp_dir"; return 1
+    fi
+    ( cd "$tmp_dir" && git_retry sparse-checkout init --cone \
+        && git_retry sparse-checkout set lang/rust \
+        && git_retry checkout --quiet )
+    mkdir -p "$(dirname "$rust_dir")"
+    rm -rf "$rust_dir"
+    cp -a "$tmp_dir/lang/rust" "$rust_dir"
+    rm -rf "$tmp_dir"
+    echo "rust feed 补齐完成：$rust_dir"
+}
+
+
 
 add_quickfile() {
     local repo_url="https://github.com/sbwml/luci-app-quickfile.git"
